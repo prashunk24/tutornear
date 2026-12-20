@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #FFFAF4;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B6B6B;
+  --color-gold-accent: #B8860B;
+  --color-border: #E7E1D7;
+  --color-hover-bg: #F8F6F1;
+  --color-soft-beige: #EAD8BC;
+  --color-success: #D1F2D1;
+  --color-warning: #F1D2D1;
+
+  /* Space-separated RGB channels for Tailwind opacity modifiers */
+  --color-bg-rgb: 255 250 244;
+  --color-surface-rgb: 255 255 255;
+  --color-text-primary-rgb: 26 26 26;
+  --color-text-secondary-rgb: 107 107 107;
+  --color-gold-accent-rgb: 184 134 11;
+  --color-border-rgb: 231 225 215;
+  --color-hover-bg-rgb: 248 246 241;
+  --color-soft-beige-rgb: 234 216 188;
+  --color-success-rgb: 209 242 209;
+  --color-warning-rgb: 241 210 209;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-surface {
+    @apply relative overflow-hidden rounded-2xl border border-[#E7E1D7]/90 bg-white/85 backdrop-blur-sm shadow-[0_8px_30px_rgba(26,26,26,0.04)] transition-all duration-300;
+  }
+
+  .card-interactive {
+    @apply card-surface hover:-translate-y-1 hover:border-[#B8860B]/40 hover:shadow-[0_20px_40px_rgba(26,26,26,0.08)];
+  }
+
+  .card-gold-sheen {
+    position: relative;
+  }
+
+  .card-gold-sheen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at 85% -10%,
+      rgba(184, 134, 11, 0.11),
+      rgba(234, 216, 188, 0.16) 35%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .card-gold-sheen::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(184, 134, 11, 0.5),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .card-gold-sheen:hover::before,
+  .card-gold-sheen:hover::after {
+    opacity: 1;
+  }
+
+  .hero-dot-grid {
+    background-image: radial-gradient(rgba(26, 26, 26, 0.085) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 72% 68% at 50% 42%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 42%, #000 35%, transparent 100%);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-brand-ink px-4 py-2.5 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_6px_16px_-6px_rgba(26,26,26,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-neutral-800 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_22px_-8px_rgba(26,26,26,0.42)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-[#E7E1D7]/90 bg-white/85 px-4 py-2.5 text-sm font-medium text-brand-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(26,26,26,0.04)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B8860B]/35 hover:bg-white hover:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_8px_20px_-8px_rgba(26,26,26,0.12)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg;
+  }
+
+  .badge-verified {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-[#A8E0A8]/80 bg-brand-success px-2.5 py-1 text-xs font-medium text-brand-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.6)];
+  }
+
+  .badge-warning {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-[#E2B5B3]/80 bg-brand-warning px-2.5 py-1 text-xs font-medium text-brand-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.5)];
+  }
+
+  .badge-beige {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-[#DFC9A6]/80 bg-brand-beige/65 px-2.5 py-1 text-xs font-medium text-brand-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.55)];
+  }
+}
